@@ -30,6 +30,10 @@ dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; margin: .
 dt { font-weight: 600; }
 dd { margin: 0; }
 footer { margin-top: 2.5rem; font-size: .9rem; color: var(--muted); }
+/* tactile buttons: a press sinks the button slightly in the same frame; nothing moves for reduced motion */
+.btn { transition: transform 90ms ease-out, filter 90ms ease-out; -webkit-tap-highlight-color: transparent; }
+.btn:active { transform: scale(.96); filter: brightness(.92); }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
 </style>
 </head>
 <body>

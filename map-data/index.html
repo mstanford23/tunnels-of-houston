@@ -21,6 +21,10 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: .6rem; background: var(--link); color: var(--btn-fg); font-weight: 600; text-decoration: none; }
 .meta { color: var(--muted); font-size: .95rem; }
 code { overflow-wrap: anywhere; }
+/* tactile buttons: a press sinks the button slightly in the same frame; nothing moves for reduced motion */
+.btn { transition: transform 90ms ease-out, filter 90ms ease-out; -webkit-tap-highlight-color: transparent; }
+.btn:active { transform: scale(.96); filter: brightness(.92); }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
 </style>
 </head>
 <body>
