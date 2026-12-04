@@ -2,29 +2,63 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Map data | Tunnels of Houston</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tunnels of Houston | Downtown tunnel map and directory</title>
+<meta name="description" content="Offline map data for Houston's downtown pedestrian tunnel system: tunnel routes, street entrances, buildings, and the shops and food inside.">
+<meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101722" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tunnels of Houston">
+<meta property="og:description" content="Offline map data for Houston's downtown pedestrian tunnel system: routes, entrances, buildings, and places to eat.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
-body { margin: 0; background: light-dark(#f3f6fb,#101722); color: light-dark(#152238,#e8edf7); }
-main { max-width: 39rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; line-height: 1.55; }
-h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; }
-a { color: light-dark(#1253ae,#9fc8ff); text-underline-offset: .16em; }
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; --bg: #f3f6fb; --fg: #152238; --muted: #4a5a73; --link: #1253ae; --card: #ffffff; --line: #d6deea; --btn-fg: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #101722; --fg: #e8edf7; --muted: #a9b6cc; --link: #9fc8ff; --card: #182233; --line: #2a3850; --btn-fg: #0b1420; } }
+body { margin: 0; background: var(--bg); color: var(--fg); }
+main { max-width: 39rem; margin: 0 auto; padding: max(2rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(3rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left)); line-height: 1.55; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; margin-bottom: .5rem; }
+h2 { font-size: 1.3rem; margin-top: 2.25rem; }
+.lede { font-size: 1.1rem; color: var(--muted); margin-top: 0; }
+a { color: var(--link); text-underline-offset: .16em; }
 a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
-code { overflow-wrap: anywhere; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: .6rem; background: var(--link); color: var(--btn-fg); font-weight: 600; text-decoration: none; }
+.btn.secondary { background: transparent; color: var(--link); border: 2px solid var(--link); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: .25rem 1.1rem; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; margin: .9rem 0; }
+dt { font-weight: 600; }
+dd { margin: 0; }
+footer { margin-top: 2.5rem; font-size: .9rem; color: var(--muted); }
 </style>
 </head>
 <body>
 <main>
-<h1>Tunnels of Houston map data</h1>
-<p><a href="map-data/">Download the offline routing database</a></p>
-<p><a href="https://tunnels-of-houston-support.markstanford23.chatgpt.site/">Support</a></p>
+<h1>Tunnels of Houston</h1>
+<p class="lede">Downtown Houston has miles of pedestrian tunnels and skywalks linking office towers, garages, and food courts below the street. This project maps them so you can plan a walk underground.</p>
+
+<div class="actions">
+<a class="btn" href="map-data/">Get the map data</a>
+<a class="btn secondary" href="https://tunnels-of-houston-support.markstanford23.chatgpt.site/">Help &amp; map corrections</a>
+</div>
+
+<div class="card">
+<dl>
+<dt>Hours</dt><dd>Most tunnels are open Monday to Friday, about 6 AM to 6 PM. They're closed weekends and holidays.</dd>
+<dt>Food</dt><dd>Mostly breakfast and lunch. Many counters close by 2 to 3 PM.</dd>
+<dt>Doors</dt><dd>Each building controls its own doors, so a link is only open while both buildings are.</dd>
+</dl>
+</div>
+
 <section aria-labelledby="donate">
-<h2 id="donate">Support Tunnels of Houston</h2>
-<p>Optional donations help keep the map current.</p>
-<p><a href="https://buymeacoffee.com/mstanford23">Donate on Buy Me a Coffee</a></p>
-<p>Enter $1, $5, $10, or a custom amount and select <strong>Make this monthly</strong>.</p>
+<h2 id="donate">Donate</h2>
+<p>Optional donations help keep the map current. Enter $1, $5, $10, or a custom amount, and select <strong>Make this monthly</strong> if you'd like it to repeat.</p>
+<p><a class="btn" href="https://buymeacoffee.com/mstanford23">Donate on Buy Me a Coffee</a></p>
 </section>
+
+<footer>
+<p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License 1.0</a>.</p>
+</footer>
 </main>
 </body>
 </html>

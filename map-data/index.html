@@ -2,26 +2,37 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Map data | Tunnels of Houston</title>
+<meta name="description" content="Download the Tunnels of Houston offline map database (JSON): tunnel and street graph, entrances, buildings, and directory. ODbL 1.0.">
+<meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101722" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>
-:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
-body { margin: 0; background: light-dark(#f3f6fb,#101722); color: light-dark(#152238,#e8edf7); }
-main { max-width: 39rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; line-height: 1.55; }
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; --bg: #f3f6fb; --fg: #152238; --muted: #4a5a73; --link: #1253ae; --btn-fg: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #101722; --fg: #e8edf7; --muted: #a9b6cc; --link: #9fc8ff; --btn-fg: #0b1420; } }
+body { margin: 0; background: var(--bg); color: var(--fg); }
+main { max-width: 39rem; margin: 0 auto; padding: max(2rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(3rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left)); line-height: 1.55; }
 h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; }
-a { color: light-dark(#1253ae,#9fc8ff); text-underline-offset: .16em; }
+a { color: var(--link); text-underline-offset: .16em; }
 a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.back { display: inline-flex; align-items: center; min-height: 44px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: .6rem; background: var(--link); color: var(--btn-fg); font-weight: 600; text-decoration: none; }
+.meta { color: var(--muted); font-size: .95rem; }
 code { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
 <main>
+<a class="back" href="../">← Tunnels of Houston</a>
 <h1>Tunnels of Houston map data</h1>
 <p>The JSON file contains the offline tunnel and street graph, entrances, and directory used to plan walks in Tunnels of Houston.</p>
-<p><a href="houston-tunnels.json" download>Download the map database (JSON)</a></p>
+<p><a class="btn" href="houston-tunnels.json" download>Download the map database (JSON)</a></p>
+<p class="meta">About 930 KB (about 220 KB compressed in transit).</p>
 <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. The derived database is available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License 1.0</a>.</p>
-<p>SHA-256 <code>4db8f50c97e608568ca7991269ff703bfbb12bf237c52527f593565a48b56569</code></p>
-<p><a href="https://tunnels-of-houston-support.markstanford23.chatgpt.site/">Support and map corrections</a></p>
+<p>SHA-256 <code>738fe85229c4ff8f32eefcc2bb9af758b8cec49f685d7a99a92a7eabc6d053be</code></p>
+<p><a href="https://tunnels-of-houston-support.markstanford23.chatgpt.site/">Help &amp; map corrections</a></p>
 </main>
 </body>
 </html>
