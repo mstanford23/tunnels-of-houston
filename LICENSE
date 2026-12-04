@@ -1,0 +1,16 @@
+Tunnels of Houston map database
+================================
+
+map-data/houston-tunnels.json is a derived database built from OpenStreetMap
+data. It is made available under the Open Database License (ODbL) v1.0:
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Any rights in individual contents of the database are licensed under the
+Database Contents License: https://opendatacommons.org/licenses/dbcl/1-0/
+
+Attribution required: "Map data © OpenStreetMap contributors"
+https://www.openstreetmap.org/copyright
+
+If you publicly use the database, or a work produced from it, you must
+attribute it as above, keep any derived database open under the ODbL, and
+keep the license notice with it.
