@@ -1,6 +1,6 @@
 # Tunnels of Houston
 
-Static site and offline map database for Houston's downtown pedestrian tunnel system.
+Static site and map database for Tunnels of Houston, turn-by-turn walking directions through Houston's downtown pedestrian tunnels.
 
 Live site: https://mstanford23.github.io/tunnels-of-houston/
 
