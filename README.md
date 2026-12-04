@@ -38,15 +38,24 @@ One minified JSON object. Top-level keys:
 
 - 15 small street-level fragments (188 nodes: Fish Plaza, Bracewell Plaza, Saberioon Plaza, Hess Patio Deck and others) aren't connected to the main graph. No entrances or POIs sit on them.
 - 16 building ids still carry a `NEW:` prefix (for example `NEW:hess_tower`). They resolve correctly; renaming them needs the generator so ids stay stable for the app.
-- The script that builds this JSON isn't in this repo yet.
+
+## Where the app and generator live
+
+The iPhone app, the Apple Watch app and the data generator are in the private repo [mstanford23/Houston_Tunnels_System_App](https://github.com/mstanford23/Houston_Tunnels_System_App). They aren't copied here.
+
+- `tools/build_data.py` builds `app/data.js` (`window.TUNNEL_DATA = {...}`) from the OSM extracts and research files in `raw/`. `python tools/build_data.py --check` verifies that the build is reproducible.
+- `map-data/houston-tunnels.json` in this repo is that same object saved as plain JSON. The only difference is `meta.bbox`: here it's widened to cover every node, while the generator writes its fixed OSM query window `(29.7445, -95.3790, 29.7665, -95.3530)`. Re-exporting will put the narrower value back unless `build_data.py` changes.
 
 ## Updating the database
 
-After replacing `map-data/houston-tunnels.json`, update the SHA-256 on `map-data/index.html`:
+1. In the app repo, run `python tools/build_data.py`.
+2. Copy the object from `app/data.js` into `map-data/houston-tunnels.json` as minified JSON (`separators=(',', ':')`, `ensure_ascii=False`).
+3. Update the SHA-256 on `map-data/index.html`:
 
 ```
 shasum -a 256 map-data/houston-tunnels.json
 ```
+
 
 ## License
 
