@@ -10,13 +10,14 @@ The app, the Watch app and the data generator live in the private repo [mstanfor
 
 ## Hard rules
 
-- Work only on this project. Never touch Mark's employer's work: no other repos, machines, accounts or files.
-- This repo is **public**. Never commit secrets, personal details, private repo contents, or anything from the app repo except the exported map JSON.
+- Work only on this project's repos, files and accounts.
+- This repo is **public**. Never commit secrets, private repo contents, or anything from the app repo except the exported map JSON.
+- Don't name the owner or add any personal details in files, commit messages or PR text.
 - Verify before you claim. Every number, path or fact on the site must be checked against the data or a cited source.
 
 ## Autonomy
 
-Mark has given standing approval: commit, push, open PRs, merge your own PRs and deploy GitHub Pages without asking. Stop only for passwords/2FA, OS permission prompts, or anything outside this project.
+The owner has given standing approval: commit, push, open PRs, merge your own PRs and deploy GitHub Pages without asking. Stop only for passwords/2FA, OS permission prompts, or anything outside this project.
 
 ## Marketing copy rules
 
