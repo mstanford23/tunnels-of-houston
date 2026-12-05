@@ -69,7 +69,7 @@ shasum -a 256 map-data/houston-tunnels.json       # must match the hash on map-d
 
 1. In the app repo, run `tools/build_data.py` and `tools/build_data.py --check`.
 2. Export the `app/data.js` object as minified JSON (`separators=(',', ':')`, `ensure_ascii=False`) to `map-data/houston-tunnels.json`.
-3. Re-widen `meta.bbox` to cover every node (the generator writes a narrower fixed window; see README).
+3. Check that `meta.bbox` covers every node (the generator computes it that way; it should need no edit).
 4. Update the SHA-256 and the file size on `map-data/index.html`.
 
 ## How to work
