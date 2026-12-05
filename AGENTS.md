@@ -1,0 +1,82 @@
+# Tunnels of Houston website: agent instructions
+
+This file is the single source of truth for any agent working in this repo. `CLAUDE.md` points here.
+
+## Goal
+
+This repo is the public website for **Tunnels of Houston**, the app that gives turn-by-turn walking directions through Houston's downtown tunnels on iPhone, Apple Watch and the web. The site should send people to the app, host the public map data, and take optional donations.
+
+The app, the Watch app and the data generator live in the private repo [mstanford23/Houston_Tunnels_System_App](https://github.com/mstanford23/Houston_Tunnels_System_App). Its `AGENTS.md` holds the full project rules. Never copy app code or the generator into this repo.
+
+## Hard rules
+
+- Work only on this project. Never touch Mark's employer's work: no other repos, machines, accounts or files.
+- This repo is **public**. Never commit secrets, personal details, private repo contents, or anything from the app repo except the exported map JSON.
+- Verify before you claim. Every number, path or fact on the site must be checked against the data or a cited source.
+
+## Autonomy
+
+Mark has given standing approval: commit, push, open PRs, merge your own PRs and deploy GitHub Pages without asking. Stop only for passwords/2FA, OS permission prompts, or anything outside this project.
+
+## Marketing copy rules
+
+Same rules as the App Store listing.
+
+- **Lead with turn-by-turn directions through Houston's tunnels.** Never lead with "offline". It can appear only as a supporting point.
+- **No "#1", "only" or "first".**
+- **No place, building or shop counts.** They change. The 5.1-mile tunnel length is fine.
+- **Plain words**, no jargon.
+- Images of the app are real captures, never mockups.
+
+## What's here
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | Landing page: what the app does, tunnel hours, help link, donations |
+| `map-data/index.html` | Download page for the map database, with license and SHA-256 |
+| `map-data/houston-tunnels.json` | Public map database (ODbL), exported from the app repo's `app/data.js` |
+| `favicon.svg`, `apple-touch-icon.png` | Site icons |
+| `.nojekyll` | Serve files as-is on GitHub Pages |
+| `README.md` | JSON format, known data issues, how to re-export |
+
+Everything is static HTML with inline CSS. No build step, no dependencies.
+
+## Deploy
+
+GitHub Pages builds from `main` (the built-in "pages build and deployment" workflow). Merging to `main` deploys. Check the run with:
+
+```sh
+gh api 'repos/mstanford23/tunnels-of-houston/actions/runs?per_page=3' \
+  --jq '.workflow_runs[] | "\(.name) \(.conclusion) \(.created_at)"'
+```
+
+Live site: https://mstanford23.github.io/tunnels-of-houston/ (blocked from cloud sessions by the proxy; use the Actions run above instead).
+
+## Commands
+
+Run from the repo root.
+
+```sh
+python3 -m http.server 8000                       # preview at http://127.0.0.1:8000/
+python3 -m json.tool map-data/houston-tunnels.json > /dev/null   # JSON parses
+shasum -a 256 map-data/houston-tunnels.json       # must match the hash on map-data/index.html
+```
+
+## Updating the map data
+
+1. In the app repo, run `tools/build_data.py` and `tools/build_data.py --check`.
+2. Export the `app/data.js` object as minified JSON (`separators=(',', ':')`, `ensure_ascii=False`) to `map-data/houston-tunnels.json`.
+3. Re-widen `meta.bbox` to cover every node (the generator writes a narrower fixed window; see README).
+4. Update the SHA-256 and the file size on `map-data/index.html`.
+
+## How to work
+
+- Branch, open a PR against `main`, merge it yourself, then confirm the Pages run succeeded.
+- Check every page at phone width in light and dark mode. Keep tap targets at least 44 px and respect reduced motion.
+- When you learn something a later session needs, add it to the app repo's `memory/` ledger, not here.
+
+## Known gaps
+
+- The landing and map-data meta descriptions lead with "Offline map data". That breaks the copy rule above.
+- The landing page doesn't link to the App Store app yet.
+- Data issues (disconnected street fragments, `NEW:` ids) are listed in README.

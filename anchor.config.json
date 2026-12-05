@@ -1,0 +1,10 @@
+{
+  "project_name": "Tunnels of Houston website",
+  "memory": {
+    "dir": "memory",
+    "ledger_files": ["AGENTS.md"],
+    "auto_memory_dir": ""
+  },
+  "watch_globs": ["*.html", "map-data/**"],
+  "review": { "license_allowlist": [], "invariants": [] }
+}
