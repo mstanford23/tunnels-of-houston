@@ -47,7 +47,7 @@ One minified JSON object. Top-level keys:
 The iPhone app, the Apple Watch app and the data generator are in the private repo [mstanford23/Houston_Tunnels_System_App](https://github.com/mstanford23/Houston_Tunnels_System_App). They aren't copied here.
 
 - `tools/build_data.py` builds `app/data.js` (`window.TUNNEL_DATA = {...}`) from the OSM extracts and research files in `raw/`. `python tools/build_data.py --check` rebuilds in memory and exits 1 if `app/data.js` is out of date.
-- `map-data/houston-tunnels.json` in this repo is that same object saved as plain JSON. The only difference is `meta.bbox`: here it's widened to cover every node, while the generator writes its fixed OSM query window `(29.7445, -95.3790, 29.7665, -95.3530)`. Re-exporting will put the narrower value back unless `build_data.py` changes.
+- `map-data/houston-tunnels.json` in this repo is that same object saved as plain JSON. The generator computes `meta.bbox` to cover every node, building footprint, place and building center, so nothing needs widening after an export.
 
 ## Updating the database
 
