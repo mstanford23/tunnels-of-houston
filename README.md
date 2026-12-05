@@ -1,6 +1,8 @@
 # Tunnels of Houston
 
-Static site and offline map database for Houston's downtown pedestrian tunnel system.
+Website and public map data for Tunnels of Houston, the app that gives turn-by-turn walking directions through Houston's downtown tunnels.
+
+Agents: start with [AGENTS.md](AGENTS.md).
 
 Live site: https://mstanford23.github.io/tunnels-of-houston/
 
@@ -10,9 +12,10 @@ Live site: https://mstanford23.github.io/tunnels-of-houston/
 |---|---|
 | `index.html` | Landing page (what the project is, hours, help link, donations) |
 | `map-data/index.html` | Download page for the map database, with license and SHA-256 |
-| `map-data/houston-tunnels.json` | The offline routing database (about 930 KB, about 220 KB gzipped) |
+| `map-data/houston-tunnels.json` | The routing database the app uses (about 930 KB, about 220 KB gzipped) |
 | `favicon.svg`, `apple-touch-icon.png` | Site icons |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
+| `AGENTS.md`, `CLAUDE.md`, `anchor.config.json` | Agent instructions |
 
 ## Map database format
 
