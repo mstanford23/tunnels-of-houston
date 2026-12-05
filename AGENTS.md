@@ -21,6 +21,8 @@ The owner has given standing approval: commit, push, open PRs, merge your own PR
 
 ## Marketing copy rules
 
+App Store link (checked against Apple's lookup API, 2026-12-05): https://apps.apple.com/us/app/tunnels-of-houston/id6842136953
+
 Same rules as the App Store listing.
 
 - **Lead with turn-by-turn directions through Houston's tunnels.** Never lead with "offline". It can appear only as a supporting point.
@@ -33,7 +35,7 @@ Same rules as the App Store listing.
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Landing page: what the app does, tunnel hours, help link, donations |
+| `index.html` | Landing page: what the app does, App Store link, tunnel hours, help link, map data, donations |
 | `map-data/index.html` | Download page for the map database, with license and SHA-256 |
 | `map-data/houston-tunnels.json` | Public map database (ODbL), exported from the app repo's `app/data.js` |
 | `favicon.svg`, `apple-touch-icon.png` | Site icons |
@@ -78,6 +80,5 @@ shasum -a 256 map-data/houston-tunnels.json       # must match the hash on map-d
 
 ## Known gaps
 
-- The landing and map-data meta descriptions lead with "Offline map data". That breaks the copy rule above.
-- The landing page doesn't link to the App Store app yet.
+- The help link points to a support site whose domain includes the owner's account name. Move it to a neutral domain when one exists.
 - Data issues (disconnected street fragments, `NEW:` ids) are listed in README.
