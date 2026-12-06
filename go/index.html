@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Shared place | Tunnels of Houston</title>
+<meta name="description" content="A place shared from Tunnels of Houston, turn-by-turn walking directions through Houston's downtown tunnels.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tunnels of Houston">
+<meta property="og:description" content="Turn-by-turn walking directions through Houston's downtown tunnels. Open this link to see where to go.">
+<meta property="og:image" content="https://mstanford23.github.io/tunnels-of-houston/apple-touch-icon.png">
+<meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101722" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>
+// Safari's Smart App Banner: "Open" hands this page's link to the app (app-argument), "View" goes to the App Store.
+// The link is this page's own address, so it's added here, while the page is read.
+(function () {
+  var home = 'https://mstanford23.github.io/tunnels-of-houston/go/';
+  var here = location.href.split('#')[0];
+  var link = here.length <= 2048 && here.indexOf(home) === 0 ? here.replace(/,/g, '%2C') : home;
+  var meta = document.createElement('meta');
+  meta.name = 'apple-itunes-app';
+  meta.content = 'app-id=6842136953, app-argument=' + link;
+  document.head.appendChild(meta);
+})();
+</script>
+<style>
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; --bg: #f3f6fb; --fg: #152238; --muted: #4a5a73; --link: #1253ae; --card: #ffffff; --line: #d6deea; --btn-fg: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #101722; --fg: #e8edf7; --muted: #a9b6cc; --link: #9fc8ff; --card: #182233; --line: #2a3850; --btn-fg: #0b1420; } }
+body { margin: 0; background: var(--bg); color: var(--fg); }
+main { max-width: 39rem; margin: 0 auto; padding: max(2rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(3rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left)); line-height: 1.55; }
+.kicker { margin: 0; color: var(--muted); font-weight: 600; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; margin: .25rem 0 .5rem; overflow-wrap: anywhere; }
+.lede { font-size: 1.1rem; color: var(--muted); margin-top: 0; }
+a { color: var(--link); text-underline-offset: .16em; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: .6rem; background: var(--link); color: var(--btn-fg); font-weight: 600; text-decoration: none; }
+.btn.secondary { background: transparent; color: var(--link); border: 2px solid var(--link); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: .25rem 1.1rem; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; margin: .9rem 0; }
+dt { font-weight: 600; }
+dd { margin: 0; overflow-wrap: anywhere; }
+.note { color: var(--muted); font-size: .95rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; color: var(--muted); }
+[hidden] { display: none !important; }
+.btn { transition: transform 90ms ease-out, filter 90ms ease-out; -webkit-tap-highlight-color: transparent; }
+.btn:active { transform: scale(.96); filter: brightness(.92); }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker" id="kicker">Shared from Tunnels of Houston</p>
+<h1 id="title">Tunnels of Houston</h1>
+<p class="lede" id="lede">Turn-by-turn walking directions through Houston's downtown tunnels.</p>
+
+<div class="card" id="details" hidden><dl id="facts"></dl></div>
+
+<div class="actions">
+<a class="btn" id="open" href="#" hidden>Open in Tunnels of Houston</a>
+<a class="btn secondary" id="store" href="https://apps.apple.com/us/app/tunnels-of-houston/id6842136953">Get the app on the App Store</a>
+<a class="btn secondary" id="maps" href="#" hidden>Find the building in Apple Maps</a>
+</div>
+
+<p class="note" id="how">With the app, you get each turn through the tunnels and skywalks from where you are. Most tunnels are open Monday to Friday, about 6 AM to 6 PM, and closed weekends and holidays.</p>
+
+<footer>
+<p><a href="../">About Tunnels of Houston</a></p>
+<p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License 1.0</a>.</p>
+</footer>
+</main>
+<script>
+// Reads the shared link (the format is in the app repo's docs/SHARE-LINKS.md) and shows the places it names, with
+// names, buildings and addresses from the public map data. Names written in the link are only checked against the
+// map, never shown, so a crafted link can't put its own words on this page.
+(function () {
+  'use strict';
+  var SCHEME = 'com.houstontunnels.personalpilot';
+  var BID = /^[A-Za-z0-9_.:-]{1,80}$/;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function query(qs) {
+    var out = Object.create(null);
+    String(qs || '').replace(/^\?/, '').split('&').forEach(function (part) {
+      if (!part) return;
+      var i = part.indexOf('='), k = i < 0 ? part : part.slice(0, i), v = i < 0 ? '' : part.slice(i + 1);
+      try {
+        k = decodeURIComponent(k.replace(/\+/g, ' ')); v = decodeURIComponent(v.replace(/\+/g, ' '));
+        if (!(k in out)) out[k] = v;
+      } catch (e) { /* skip a malformed escape */ }
+    });
+    return out;
+  }
+  function cleanName(s) {
+    return typeof s === 'string' ? s.replace(/[\u0000-\u001f\u007f\u2028\u2029]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80) : '';
+  }
+  function parseRef(s, name) {
+    if (typeof s !== 'string') return null;
+    if (/^p:\d{1,6}$/.test(s)) return { kind: 'place', id: +s.slice(2), name: cleanName(name) };
+    var m = /^b:([^@]+)(?:@(-1|0|1))?$/.exec(s);
+    return m && BID.test(m[1]) ? { kind: 'building', bid: m[1], level: m[2] == null ? null : +m[2], name: cleanName(name) } : null;
+  }
+
+  var qs = location.search.length <= 2048 ? location.search : '';
+  var q = query(qs), link = null;
+  if (q.meet === '1' && BID.test(q.a || '') && BID.test(q.b || '')) {
+    link = { kind: 'meet', a: { kind: 'building', bid: q.a, name: cleanName(q.an) }, b: { kind: 'building', bid: q.b, name: cleanName(q.bn) } };
+  } else {
+    var to = parseRef(q.to, q.tn);
+    if (to) {
+      var from = parseRef(q.from, q.fn);
+      link = from ? { kind: 'route', from: from, to: to } : { kind: 'one', to: to };
+    }
+  }
+
+  if (!link) {
+    $('kicker').textContent = 'Tunnels of Houston';
+    $('lede').textContent = 'This link doesn’t name a place on the tunnel map. The app gives turn-by-turn walking directions through Houston’s downtown tunnels.';
+    return;
+  }
+
+  var open = $('open');
+  open.href = SCHEME + '://go' + qs;
+  open.hidden = false;
+
+  function show(map) {
+    var B = Object.create(null), P = Object.create(null);   // no prototype: ?to=b:__proto__ finds nothing
+    if (map) {
+      (map.canon || []).forEach(function (b) { B[b.id] = b; });
+      (map.pois || []).forEach(function (p) { P[p.id] = p; });
+    }
+    var shortB = function (b) { return b.n.replace(/ \(.*\)$/, ''); };
+    function level(p) { return p.lv === 1 ? (p.b === 'the_highlight' ? 'food-court level (one floor up)' : 'skywalk level') : 'tunnel level'; }
+    // the place or building on this copy of the map, checked against the name in the link
+    function resolve(ref) {
+      if (ref.kind === 'place') {
+        var p = P[ref.id];
+        if (p && p.alias != null) p = P[p.alias];
+        if (p && ref.name && cleanName(p.n).toLowerCase() !== ref.name.toLowerCase()) p = null;
+        if (!p) return { name: 'A place in the tunnels', missing: true };
+        var b = B[p.b];
+        return { name: p.n, where: (b ? shortB(b) + ', ' : '') + level(p), building: b, hours: p.hrs, hint: p.hint };
+      }
+      var bb = B[ref.bid];
+      if (!bb) return { name: 'A downtown building', missing: true };
+      return { name: shortB(bb), where: bb.a, building: bb };
+    }
+    var facts = [];
+    var add = function (k, v) { if (v) facts.push([k, v]); };
+    var target;
+    if (link.kind === 'meet') {
+      var a = resolve(link.a), b = resolve(link.b);
+      $('kicker').textContent = 'Lunch in between';
+      $('title').textContent = a.name + ' and ' + b.name;
+      $('lede').textContent = 'Find a place to eat that’s an easy walk through the tunnels from both buildings.';
+      add('First', a.building ? a.name + ', ' + a.building.a : a.name);
+      add('Second', b.building ? b.name + ', ' + b.building.a : b.name);
+    } else if (link.kind === 'route') {
+      var f = resolve(link.from), t = resolve(link.to);
+      target = t;
+      $('kicker').textContent = 'A walk through the tunnels';
+      $('title').textContent = f.name + ' to ' + t.name;
+      $('lede').textContent = 'Open it in the app for each turn of the way.';
+      add('From', [f.name, f.where].filter(Boolean).join(', '));
+      add('To', [t.name, t.where].filter(Boolean).join(', '));
+      add('Hours', t.hours);
+    } else {
+      target = resolve(link.to);
+      $('kicker').textContent = 'Shared from Tunnels of Houston';
+      $('title').textContent = target.name;
+      $('lede').textContent = target.missing ? 'Open this link in the app to see where it is.' : target.where;
+      if (target.building && target.building.a !== target.where) add('Address', target.building.a);
+      add('Where', target.hint);
+      add('Hours', target.hours);
+    }
+    document.title = $('title').textContent + ' | Tunnels of Houston';
+    var dl = $('facts');
+    dl.textContent = '';
+    facts.forEach(function (kv) {
+      var dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = kv[0]; dd.textContent = kv[1];
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+    $('details').hidden = !facts.length;
+    var bld = target && target.building;
+    if (bld && isFinite(bld.y) && isFinite(bld.x)) {
+      var maps = $('maps');
+      maps.href = 'https://maps.apple.com/place?coordinate=' + bld.y + ',' + bld.x + '&name=' + encodeURIComponent(shortB(bld));
+      maps.hidden = false;
+    }
+  }
+
+  $('kicker').textContent = 'Shared from Tunnels of Houston';
+  $('title').textContent = 'Loading…';
+  $('lede').textContent = '';
+  fetch('../map-data/houston-tunnels.json').then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (map) { show(map); }, function () { show(null); });
+})();
+</script>
+</body>
+</html>

@@ -37,6 +37,7 @@ Same rules as the App Store listing.
 | --- | --- |
 | `index.html` | Landing page: what the app does, App Store link, tunnel hours, help link, map data, donations |
 | `map-data/index.html` | Download page for the map database, with license and SHA-256 |
+| `go/index.html` | Page a shared link from the app opens when the app isn't installed: shows the shared place, building or route from the map JSON, with Open in app and App Store buttons. Never shows names written in the link. Link format: the app repo's `docs/SHARE-LINKS.md` |
 | `map-data/houston-tunnels.json` | Public map database (ODbL), exported from the app repo's `app/data.js` |
 | `map-data/live/v1/` | What the app checks for map updates: `manifest.json` and the versioned file it names |
 | `.github/workflows/check-map-data.yml` | Validates the manifest and data on every PR and push |
