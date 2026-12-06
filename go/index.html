@@ -136,16 +136,28 @@ footer { margin-top: 2.5rem; font-size: .9rem; color: var(--muted); }
       (map.pois || []).forEach(function (p) { P[p.id] = p; });
     }
     var shortB = function (b) { return b.n.replace(/ \(.*\)$/, ''); };
-    function level(p) { return p.lv === 1 ? (p.b === 'the_highlight' ? 'food-court level (one floor up)' : 'skywalk level') : 'tunnel level'; }
+    // a place's lv is the level the router reaches it from, not always its floor (some upper-level places are on
+    // the ground floor), so only the tunnel level is named here; the place's own note below says where it is
+    function level(p) { return p.lv === -1 ? 'tunnel level' : ''; }
     // the place or building on this copy of the map, checked against the name in the link
     function resolve(ref) {
       if (ref.kind === 'place') {
-        var p = P[ref.id];
-        if (p && p.alias != null) p = P[p.alias];
-        if (p && ref.name && cleanName(p.n).toLowerCase() !== ref.name.toLowerCase()) p = null;
+        // ids can be reused when a place is removed, so the link's name has to be one of the place's names
+        var want = ref.name.toLowerCase();
+        var canon = function (x) { return x && x.alias != null ? P[x.alias] : x; };
+        var named = function (x, own) {
+          var names = [x.n].concat(x.aliases || []);
+          if (own) names.push(own.n);
+          return names.some(function (n) { return typeof n === 'string' && cleanName(n).toLowerCase() === want; });
+        };
+        var p0 = P[ref.id], p = canon(p0);
+        if (p && want && !named(p, p0)) p = null;
+        if (!p && want) {   // the same place under another id on this copy of the map
+          for (var id in P) { var c = canon(P[id]); if (c && named(c, P[id])) { p = c; break; } }
+        }
         if (!p) return { name: 'A place in the tunnels', missing: true };
         var b = B[p.b];
-        return { name: p.n, where: (b ? shortB(b) + ', ' : '') + level(p), building: b, hours: p.hrs, hint: p.hint };
+        return { name: p.n, where: [b ? shortB(b) : '', level(p)].filter(Boolean).join(', '), building: b, hours: p.hrs, hint: p.hint };
       }
       var bb = B[ref.bid];
       if (!bb) return { name: 'A downtown building', missing: true };
