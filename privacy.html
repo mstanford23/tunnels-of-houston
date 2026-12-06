@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy policy | Tunnels of Houston</title>
+<meta name="description" content="How the Tunnels of Houston iPhone and Apple Watch app uses and keeps your data.">
+<meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101722" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; --bg: #f3f6fb; --fg: #152238; --muted: #4a5a73; --link: #1253ae; --card: #ffffff; --line: #d6deea; --btn-fg: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #101722; --fg: #e8edf7; --muted: #a9b6cc; --link: #9fc8ff; --card: #182233; --line: #2a3850; --btn-fg: #0b1420; } }
+body { margin: 0; background: var(--bg); color: var(--fg); }
+main { max-width: 39rem; margin: 0 auto; padding: max(2rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(3rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left)); line-height: 1.55; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; margin-bottom: .5rem; }
+h2 { font-size: 1.3rem; margin-top: 2.25rem; }
+.lede { font-size: 1.1rem; color: var(--muted); margin-top: 0; }
+a { color: var(--link); text-underline-offset: .16em; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: .6rem; background: var(--link); color: var(--btn-fg); font-weight: 600; text-decoration: none; }
+.btn.secondary { background: transparent; color: var(--link); border: 2px solid var(--link); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: .25rem 1.1rem; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; margin: .9rem 0; }
+dt { font-weight: 600; }
+dd { margin: 0; }
+footer { margin-top: 2.5rem; font-size: .9rem; color: var(--muted); }
+/* tactile buttons: a press sinks the button slightly in the same frame; nothing moves for reduced motion */
+.btn { transition: transform 90ms ease-out, filter 90ms ease-out; -webkit-tap-highlight-color: transparent; }
+.btn:active { transform: scale(.96); filter: brightness(.92); }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
+</style>
+</head>
+<body>
+<main>
+<p><a href="./">Tunnels of Houston</a></p>
+<h1>Privacy policy</h1>
+<p class="lede">Last updated December 6, 2026. The same text appears in the app under Settings.</p>
+<p>Tunnels of Houston uses data on your iPhone to provide walking directions and remember your choices. You can browse the map and plan a walk offline without an account.</p>
+  <h2>Location and Motion</h2>
+  <p>With your permission, the app uses your location to find a starting point and follow a walk at street level. During an active walk it may continue using location while the screen is locked to update your next turn. The app uses compass readings and step counts to estimate progress. If Motion &amp; Fitness access is available, it can estimate your step length from recent totals for steps and walking distance.</p>
+  <h2>Apple Health</h2>
+  <p>If you choose Use Apple Health in Settings and grant access, the app reads recent walking step lengths and stores one estimate on your phone. This access is read-only and covers walking step length. Your location, Motion, and Apple Health data stay on your device.</p>
+  <h2>What the app keeps</h2>
+  <p>Preferences, saved and recent walks, an unfinished plan, walking stats, and reports stay in the app on your phone. Reports expire after four hours; a copy of a report you email or save for emailing is kept for up to 30 days. You can clear recent walks, remove saved walks and reports, reset walking stats and measured times, or tap Forget estimate to remove the saved Apple Health estimate. Use the iPhone’s privacy settings to change permissions. Deleting the app removes its local app data from this device.</p>
+  <h2>Map updates</h2>
+  <p>At most twice a day while you use the app, and when you tap Check for map updates, the app asks the Tunnels of Houston website (hosted on GitHub Pages) for newer map data and downloads it if there is some. The request carries no account, identifier or personal data. GitHub receives your IP address, as with any website visit.</p>
+  <h2>Tips, music, and outside links</h2>
+  <p>Apple handles payment details for optional support payments and maintains your purchase history. When you open a link or connect Spotify on a configured build, the outside service handles your visit under its own privacy policy. When you connect Spotify, the app uses your session to show playback and control it during the walk. <a href="https://www.apple.com/legal/privacy/data/en/app-store/">App Store &amp; Privacy</a></p>
+  <h2>Feedback</h2>
+  <p>The app saves a local copy of your draft. Opening the draft in your email app shares its contents with that app. If you send it, the app maintainer receives your email address and feedback and may save the feedback text in a private GitHub issue.</p>
+  <h2>Problem reports</h2>
+  <p>When you tap Send on a report, the app opens an email draft with the problem, the map position of the entrance or corridor you reported, when you reported it, and the app version. It doesn’t include your own location. If you send it, the app maintainer receives your email address and the report and may save it in a private GitHub issue. The app keeps a copy of each report you send or save for later on your phone for up to 30 days, so you can send it again; tap Remove or Don’t send to delete it.</p>
+<h2>Contact</h2>
+<p>To ask about your data or to have feedback or reports you sent deleted, email <a href="mailto:houston_tunnels@icloud.com">houston_tunnels@icloud.com</a>.</p>
+</main>
+</body>
+</html>
