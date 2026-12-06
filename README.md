@@ -12,6 +12,7 @@ Live site: https://mstanford23.github.io/tunnels-of-houston/
 |---|---|
 | `index.html` | Landing page (what the project is, hours, help link, donations) |
 | `map-data/index.html` | Download page for the map database, with license and SHA-256 |
+| `go/index.html` | Opens for a link shared from the app when the app isn't installed (place, building, route or two buildings) |
 | `map-data/houston-tunnels.json` | The routing database the app uses (about 930 KB, about 220 KB gzipped) |
 | `favicon.svg`, `apple-touch-icon.png` | Site icons |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
