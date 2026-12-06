@@ -38,6 +38,8 @@ Same rules as the App Store listing.
 | `index.html` | Landing page: what the app does, App Store link, tunnel hours, help link, map data, donations |
 | `map-data/index.html` | Download page for the map database, with license and SHA-256 |
 | `map-data/houston-tunnels.json` | Public map database (ODbL), exported from the app repo's `app/data.js` |
+| `map-data/live/v1/` | What the app checks for map updates: `manifest.json` and the versioned file it names |
+| `.github/workflows/check-map-data.yml` | Validates the manifest and data on every PR and push |
 | `favicon.svg`, `apple-touch-icon.png` | Site icons |
 | `.nojekyll` | Serve files as-is on GitHub Pages |
 | `README.md` | JSON format, known data issues, how to re-export |
@@ -67,10 +69,11 @@ shasum -a 256 map-data/houston-tunnels.json       # must match the hash on map-d
 
 ## Updating the map data
 
-1. In the app repo, run `tools/build_data.py` and `tools/build_data.py --check`.
-2. Export the `app/data.js` object as minified JSON (`separators=(',', ':')`, `ensure_ascii=False`) to `map-data/houston-tunnels.json`.
-3. Check that `meta.bbox` covers every node (the generator computes it that way; it should need no edit).
-4. Update the SHA-256 and the file size on `map-data/index.html`.
+Phones download newer map data from `map-data/live/v1/` (manifest plus a file named by revision and hash), so a merge here reaches app users without an App Store release.
+
+1. In the app repo, on an up-to-date `main`, run `tools/publish_data.py <this checkout>`. It runs the build check and writes `map-data/live/v1/*`, `map-data/houston-tunnels.json` and the SHA-256, size and date on `map-data/index.html`.
+2. Open a PR with those files. The "Check map data" workflow (`.github/workflows/check-map-data.yml`) must pass. Merge, then confirm the Pages run.
+3. Never hand-edit `map-data/live/`. A published data file never changes; a fix is a new `rev`.
 
 ## How to work
 

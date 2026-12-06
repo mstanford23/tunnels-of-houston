@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "rev": 1,
+  "updated": "2026-12-05",
+  "sources": {
+    "map": "2026-12-05",
+    "places": "2026-12-05",
+    "tenants": "2026-12-01"
+  },
+  "file": "tunnels-r1-26384f713b47.json",
+  "bytes": 933897,
+  "sha256": "26384f713b4780dbc4da64842b7f7a4d4a55dde116191c209ac18d6a43b3cdfd"
+}
