@@ -73,9 +73,9 @@ shasum -a 256 map-data/houston-tunnels.json       # must match the hash on map-d
 
 Phones download newer map data from `map-data/live/v1/` (manifest plus a file named by revision and hash), so a merge here reaches app users without an App Store release.
 
-1. In the app repo, on an up-to-date `main`, run `tools/publish_data.py <this checkout>`. It runs the build check and writes `map-data/live/v1/*`, `map-data/houston-tunnels.json` and the SHA-256, size and date on `map-data/index.html`.
-2. Open a PR with those files. The "Check map data" workflow (`.github/workflows/check-map-data.yml`) must pass. Merge, then confirm the Pages run.
-3. Never hand-edit `map-data/live/`. A published data file never changes; a fix is a new `rev`.
+1. **Automatic.** The app repo's "Publish map data" workflow runs whenever `app/data.js` changes on its `main` (and once a day as a catch-up). It runs `tools/publish_data.py` with the app's own checks and pushes the changed `map-data/` files straight to `main` here as `github-actions[bot]`, using a deploy key (`SITE_DEPLOY_KEY` secret in the app repo, write key "Publish map data" on this repo). The push deploys Pages, and "Check map data" runs on it.
+2. **By hand** (only if the workflow is down): in the app repo, on an up-to-date `main`, run `tools/publish_data.py <this checkout>`, open a PR with the changed files, let "Check map data" pass, merge, then confirm the Pages run.
+3. Never hand-edit `map-data/live/`. A published data file never changes; a fix is a new `rev`. "Check map data" fails if the rev goes down, a rev is reused with different content, or a published file changes.
 
 ## How to work
 

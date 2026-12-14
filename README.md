@@ -57,8 +57,7 @@ The iPhone app, the Apple Watch app and the data generator are in the private re
 
 The app checks `map-data/live/v1/manifest.json` (at most twice a day) and downloads a newer `rev`, so publishing here updates phones without an App Store release. Apps keep their built-in copy when anything doesn't check out.
 
-1. In the app repo, on an up-to-date `main`, run `python tools/publish_data.py <path to this checkout>`. It checks the build, writes the versioned file, the manifest, `houston-tunnels.json` and the SHA-256, size and date on `map-data/index.html`, and refuses data older than what's here.
-2. Open a PR here with the changed files. The "Check map data" workflow must pass before merging; merging deploys.
+Publishing is automatic: when the app's map data changes, a workflow in the app repo runs `tools/publish_data.py` (the build check plus the app's own data checks) and pushes the versioned file, the manifest, `houston-tunnels.json` and the SHA-256, size and date on `map-data/index.html` here. The "Check map data" workflow checks every push and PR, including that the `rev` never goes down and a published file never changes.
 
 `python tools/publish_data.py <path> --check` exits 1 if this site is behind the app's data. Never edit the files in `map-data/live/` by hand.
 

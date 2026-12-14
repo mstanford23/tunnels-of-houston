@@ -17,7 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # the rev check below compares with the commit before this change
+          persist-credentials: false
       - name: Check the manifest, the file it names and the public download
+        env:
+          # what this change replaces: the PR's base, or the commit before the push (all zeros for a new branch)
+          BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           python3 - <<'PY'
           import glob, hashlib, json, os, re, sys
@@ -76,6 +82,25 @@ jobs:
               if schema == max(int(os.path.basename(os.path.dirname(x))[1:]) for x in manifests) and body != public:
                   errors.append(f'{data_path}: differs from houston-tunnels.json (publish both with the app repo tool)')
               print(f'{path}: rev {m["rev"]}, updated {m["updated"]}, {len(body)} bytes, ok' if not errors else f'{path}: checked')
+
+          # Never backwards: phones ignore a rev that isn't newer, so an older or reused rev would silently stop updates.
+          # A published versioned file is never edited; a fix is a new rev.
+          import subprocess
+          before = os.environ.get('BEFORE', '')
+          def old_bytes(path):
+              if not re.fullmatch(r'[0-9a-f]{40}', before) or set(before) == {'0'}: return None
+              r = subprocess.run(['git', 'show', f'{before}:{path}'], capture_output=True)
+              return r.stdout if r.returncode == 0 else None
+          for path in manifests:
+              old = old_bytes(path)
+              if old is None: continue
+              o, m = json.loads(old), json.load(open(path, encoding='utf-8'))
+              if m['rev'] < o['rev']: errors.append(f'{path}: rev went down from {o["rev"]} to {m["rev"]}')
+              elif m['rev'] == o['rev'] and m['sha256'] != o['sha256']: errors.append(f'{path}: rev {m["rev"]} republished with different content; publish a new rev')
+              for f in glob.glob(os.path.join(os.path.dirname(path), 'tunnels-r*.json')):
+                  prev = old_bytes(f)
+                  if prev is not None and prev != open(f, 'rb').read(): errors.append(f'{f}: a published file was changed')
+              print(f'{path}: rev {o["rev"]} -> {m["rev"]}')
 
           if errors:
               print('\n'.join('ERROR ' + e for e in errors)); sys.exit(1)
