@@ -1,13 +1,16 @@
 {
   "schema": 1,
-  "rev": 3,
-  "updated": "2026-12-05",
+  "rev": 8,
+  "updated": "2026-12-09",
   "sources": {
     "map": "2026-12-05",
     "places": "2026-12-05",
-    "tenants": "2026-12-01"
+    "tenants": "2026-12-08",
+    "skywalks": "2026-12-09",
+    "tunnels": "2026-12-09",
+    "parking": "2026-12-07"
   },
-  "file": "tunnels-r3-1eb0f443eb2c.json",
-  "bytes": 937490,
-  "sha256": "1eb0f443eb2caa8231e6b8ba2550416e95ca4793d86d170908a5403a99f79a3c"
+  "file": "tunnels-r8-4e182ec6ad3b.json",
+  "bytes": 972422,
+  "sha256": "4e182ec6ad3b6cc7e74a15dd60601a05b743aba743f253f689f5c37d62dbe9d5"
 }
