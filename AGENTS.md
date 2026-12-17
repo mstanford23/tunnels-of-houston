@@ -41,7 +41,9 @@ Same rules as the App Store listing.
 | `go/index.html` | Page a shared link from the app opens when the app isn't installed: shows the shared place, building or route from the map JSON, with Open in app and App Store buttons. Never shows names written in the link. Link format: the app repo's `docs/SHARE-LINKS.md` |
 | `map-data/houston-tunnels.json` | Public map database (ODbL), exported from the app repo's `app/data.js` |
 | `map-data/live/v1/` | What the app checks for map updates: `manifest.json` and the versioned file it names |
+| `voice/v1/` | Voice guidance files (about 28 MB) the iPhone app downloads once when someone turns on voice guidance; the app pins each file's size and SHA-256. Never change or delete them: a new voice is a new `voice/vN/` folder with an app update. Apache 2.0, see its README |
 | `.github/workflows/check-map-data.yml` | Validates the manifest and data on every PR and push |
+| `.github/workflows/check-voice.yml` | Checks `voice/v*/SHA256SUMS` and fails if a published voice file changes or is removed |
 | `favicon.svg`, `apple-touch-icon.png` | Site icons |
 | `.nojekyll` | Serve files as-is on GitHub Pages |
 | `README.md` | JSON format, known data issues, how to re-export |
