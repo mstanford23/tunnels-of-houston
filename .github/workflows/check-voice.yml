@@ -1,0 +1,38 @@
+name: Check voice files
+
+# Phones download voice/v*/ when someone turns on voice guidance and accept only the exact bytes the app pins.
+# A published voice file must never change or disappear; a new voice is a new voice/vN/ folder.
+on:
+  pull_request:
+    paths: ['voice/**', '.github/workflows/check-voice.yml']
+  push:
+    branches: [main]
+    paths: ['voice/**', '.github/workflows/check-voice.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Hashes match and published files are unchanged
+        env:
+          BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          for sums in voice/v*/SHA256SUMS; do
+            (cd "$(dirname "$sums")" && sha256sum --check --strict SHA256SUMS)
+          done
+          if [ -n "${BEFORE:-}" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            changed=$(git diff --name-only --diff-filter=DMR "$BEFORE" HEAD -- 'voice/v*/model.int8.onnx' 'voice/v*/voices.bin' 'voice/v*/SHA256SUMS')
+            if [ -n "$changed" ]; then
+              echo "Published voice files changed or were removed (phones pin these bytes):"
+              echo "$changed"
+              exit 1
+            fi
+          fi
