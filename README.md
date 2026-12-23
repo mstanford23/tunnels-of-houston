@@ -1,16 +1,18 @@
 # Tunnels of Houston
 
-Website and public map data for Tunnels of Houston, the app that gives turn-by-turn walking directions through Houston's downtown tunnels.
+Public map data and app support files for Tunnels of Houston, the app that gives turn-by-turn walking directions through Houston's downtown tunnels.
 
 Agents: start with [AGENTS.md](AGENTS.md).
 
-Live site: https://mstanford23.github.io/tunnels-of-houston/
+The website is down for now; only the pages and files the app and its App Store listing use are up.
 
 ## What's here
 
 | Path | What it is |
 |---|---|
-| `index.html` | Landing page (what the project is, hours, help link, donations) |
+| `index.html` | Bare page with the App Store and privacy policy links |
+| `privacy.html` | The app's privacy policy (linked from the App Store) |
+| `voice/v1/` | Voice guidance files the app downloads |
 | `map-data/index.html` | Download page for the map database, with license and SHA-256 |
 | `go/index.html` | Opens for a link shared from the app when the app isn't installed (place, building, route or two buildings) |
 | `map-data/houston-tunnels.json` | The routing database the app uses (about 930 KB, about 220 KB gzipped) |

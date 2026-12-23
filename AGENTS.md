@@ -4,7 +4,11 @@ This file is the single source of truth for any agent working in this repo. `CLA
 
 ## Goal
 
-This repo is the public website for **Tunnels of Houston**, the app that gives turn-by-turn walking directions through Houston's downtown tunnels on iPhone, Apple Watch and the web. The site should send people to the app, host the public map data, and take optional donations.
+This repo hosts the files and pages that **Tunnels of Houston** (turn-by-turn walking directions through Houston's downtown tunnels, on iPhone and Apple Watch) and its App Store listing need.
+
+**The website itself is down for now** (owner, 2026-12-23) and will be restarted later. Don't add marketing pages, copy or donation links until the owner asks. The last full home page is in git history: `git show c709665:index.html`.
+
+**Never remove these while the app is in the App Store**, whatever happens to the website. Released versions have the addresses built in: `map-data/` (page, download and `live/`), `voice/`, `go/`, `privacy.html`. The home page stays as a bare page because `go/`, `map-data/` and `privacy.html` link to it.
 
 The app, the Watch app and the data generator live in the private repo [mstanford23/Houston_Tunnels_System_App](https://github.com/mstanford23/Houston_Tunnels_System_App). Its `AGENTS.md` holds the full project rules. Never copy app code or the generator into this repo.
 
@@ -35,8 +39,8 @@ Same rules as the App Store listing.
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Landing page: what the app does, App Store link, tunnel hours, help link, map data, donations |
-| `map-data/index.html` | Download page for the map database, with license and SHA-256 |
+| `index.html` | Bare placeholder: app name, App Store link, privacy policy link. Hidden from search engines (`noindex`) |
+| `map-data/index.html` | Download page for the map database, with license and SHA-256. The app links here, and the publish workflow updates it |
 | `privacy.html` | App privacy policy (the App Store privacy policy URL). Keep it word-for-word with the app's in-app policy (`<template id="privacyPolicy">` in the app repo's `app/index.html`), then the anonymous counts section from `<template id="privacyAnalytics">` (h4 as h2, with "Starting with version 1.3," in its first sentence), plus the contact line. Its "Looking up places" section also starts "Starting with version 1.3," until 1.3 is out |
 | `go/index.html` | Page a shared link from the app opens when the app isn't installed: shows the shared place, building or route from the map JSON, with Open in app and App Store buttons. Never shows names written in the link. Link format: the app repo's `docs/SHARE-LINKS.md` |
 | `map-data/houston-tunnels.json` | Public map database (ODbL), exported from the app repo's `app/data.js` |
@@ -87,5 +91,5 @@ Phones download newer map data from `map-data/live/v1/` (manifest plus a file na
 
 ## Known gaps
 
-- The help link points to a support site whose domain includes the owner's account name. Move it to a neutral domain when one exists.
+- The help link on `map-data/index.html` points to a support site whose domain includes the owner's account name. Move it to a neutral domain when one exists.
 - Data issues (disconnected street fragments, `NEW:` ids) are listed in README.
