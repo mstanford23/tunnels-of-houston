@@ -41,7 +41,7 @@ Same rules as the App Store listing.
 | --- | --- |
 | `index.html` | Bare placeholder: app name, App Store link, privacy policy link. Hidden from search engines (`noindex`) |
 | `map-data/index.html` | Download page for the map database, with license and SHA-256. The app links here, and the publish workflow updates it |
-| `privacy.html` | App privacy policy (the App Store privacy policy URL). Keep it word-for-word with the app's in-app policy (`<template id="privacyPolicy">` in the app repo's `app/index.html`), then the anonymous counts section from `<template id="privacyAnalytics">` (h4 as h2, with "Starting with version 1.3," in its first sentence), plus the contact line. Its "Looking up places" section also starts "Starting with version 1.3," until 1.3 is out |
+| `privacy.html` | App privacy policy. The App Store listing links here up to version 1.6; the next version links to a PDF with the same text. Keep it word-for-word with that PDF, whose parts are listed in the app repo's `tools/build_privacy_pdf.mjs`: the three policy templates in `app/index.html` (h4 as h2), the section about versions 1.6 and earlier, and the contact line |
 | `go/index.html` | Page a shared link from the app opens when the app isn't installed: shows the shared place, building or route from the map JSON, with Open in app and App Store buttons. Never shows names written in the link. Link format: the app repo's `docs/SHARE-LINKS.md` |
 | `map-data/houston-tunnels.json` | Public map database (ODbL), exported from the app repo's `app/data.js` |
 | `map-data/live/v1/` | What the app checks for map updates: `manifest.json` and the versioned file it names |
